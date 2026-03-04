@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Happy Birthday Thangame 🎂</title>
+<title>Happy Birthday 🎂</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
@@ -107,12 +107,12 @@ button:hover{
   display:block;
 }
 
-/* Countdown */
+/* Countdown box */
 #countdownBox{
   text-align:center;
   font-size:28px;
-  background:rgba(0,0,0,0.3);
-  padding:30px;
+  background:rgba(0,0,0,0.35);
+  padding:35px;
   border-radius:20px;
 }
 </style>
@@ -140,7 +140,7 @@ for(let i=0;i<20;i++){
 <span id="countdown"></span>
 </div>
 
-<!-- Card -->
+<!-- Birthday card -->
 <div class="card" style="display:none;">
 <h1>Happy Birthday 🎂</h1>
 <div id="typewriter"></div>
@@ -163,15 +163,17 @@ Happy Birthday my future wife. 🤍
 
 <script>
 
-/* Countdown logic */
-const birthdayTime = new Date("March 4, 2026 00:00:00").getTime();
+/* countdown until next midnight */
+const now = new Date();
+const birthdayTime = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0).getTime();
+
 const countdownEl = document.getElementById("countdown");
 const card = document.querySelector(".card");
 
 const timer = setInterval(() => {
 
-  const now = new Date().getTime();
-  const distance = birthdayTime - now;
+  const current = new Date().getTime();
+  const distance = birthdayTime - current;
 
   const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
   const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
@@ -189,7 +191,7 @@ const timer = setInterval(() => {
 },1000);
 
 
-/* Typewriter text */
+/* Typewriter message */
 const text="Happy Birthday to the most special woman in my life.\n\nYour smile lights up my world\nand your heart makes everything beautiful.\n\nToday I celebrate not just your birthday\nbut the wonderful person you are.\n\nOne day we will celebrate this day together\nas husband and wife.\n\nUntil then,\nmy heart will always wish you\nlove, happiness, and endless joy.\n\nHappy Birthday my love 🎂🤍";
 
 let i=0;
@@ -203,7 +205,7 @@ setTimeout(typeWriter,40);
 }
 }
 
-/* popup */
+/* popup functions */
 function showLove(){
 document.getElementById("popup").classList.add("active");
 document.getElementById("overlay").classList.add("active");
