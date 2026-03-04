@@ -40,12 +40,6 @@ body{
   max-width:380px;
   backdrop-filter:blur(15px);
   box-shadow:0 25px 60px rgba(0,0,0,0.4);
-  animation:fadeIn 1.5s ease;
-}
-
-@keyframes fadeIn{
-  from{opacity:0;transform:translateY(40px)}
-  to{opacity:1;transform:translateY(0)}
 }
 
 h1{
@@ -69,11 +63,6 @@ button{
   color:#c33764;
   font-weight:bold;
   cursor:pointer;
-  transition:0.3s;
-}
-
-button:hover{
-  transform:scale(1.1);
 }
 
 /* Popup */
@@ -88,7 +77,6 @@ button:hover{
   border-radius:20px;
   text-align:center;
   transition:0.4s;
-  z-index:10;
 }
 
 .popup.active{
@@ -110,8 +98,8 @@ button:hover{
 /* Countdown box */
 #countdownBox{
   text-align:center;
-  font-size:28px;
-  background:rgba(0,0,0,0.35);
+  font-size:30px;
+  background:rgba(0,0,0,0.4);
   padding:35px;
   border-radius:20px;
 }
@@ -121,7 +109,6 @@ button:hover{
 <body>
 
 <script>
-/* balloons */
 for(let i=0;i<20;i++){
   let balloon=document.createElement("div");
   balloon.className="balloon";
@@ -133,14 +120,12 @@ for(let i=0;i<20;i++){
 }
 </script>
 
-<!-- Countdown -->
 <div id="countdownBox">
 🎁 Birthday surprise unlocks in
 <br><br>
 <span id="countdown"></span>
 </div>
 
-<!-- Birthday card -->
 <div class="card" style="display:none;">
 <h1>Happy Birthday 🎂</h1>
 <div id="typewriter"></div>
@@ -152,10 +137,8 @@ for(let i=0;i<20;i++){
 <div class="popup" id="popup">
 <h2>You Are My Happiness 💖</h2>
 <p>
-Today is the birthday of the most beautiful soul in my life.  
-I feel lucky that my future belongs with you.  
-May your life be filled with love, laughter, and endless happiness.  
-
+Today is the birthday of the most beautiful soul in my life.
+I feel lucky that my future belongs with you.
 Happy Birthday my future wife. 🤍
 </p>
 <button onclick="closeLove()">Close</button>
@@ -163,23 +146,24 @@ Happy Birthday my future wife. 🤍
 
 <script>
 
-/* countdown until next midnight */
-const now = new Date();
-const birthdayTime = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0).getTime();
+/* Countdown for March 5 2026 */
+const birthdayTime = new Date("March 5, 2026 00:00:00").getTime();
 
 const countdownEl = document.getElementById("countdown");
 const card = document.querySelector(".card");
 
 const timer = setInterval(() => {
 
-  const current = new Date().getTime();
-  const distance = birthdayTime - current;
+  const now = new Date().getTime();
+  const distance = birthdayTime - now;
 
-  const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
-  const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
-  const seconds = Math.floor((distance % (1000*60)) / 1000);
+  const days = Math.floor(distance / (1000*60*60*24));
+  const hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+  const seconds = Math.floor((distance % (1000*60))/1000);
 
-  countdownEl.innerHTML = hours + "h " + minutes + "m " + seconds + "s";
+  countdownEl.innerHTML =
+  days + "d " + hours + "h " + minutes + "m " + seconds + "s";
 
   if(distance < 0){
     clearInterval(timer);
@@ -191,8 +175,9 @@ const timer = setInterval(() => {
 },1000);
 
 
-/* Typewriter message */
-const text="Happy Birthday to the most special woman in my life.\n\nYour smile lights up my world\nand your heart makes everything beautiful.\n\nToday I celebrate not just your birthday\nbut the wonderful person you are.\n\nOne day we will celebrate this day together\nas husband and wife.\n\nUntil then,\nmy heart will always wish you\nlove, happiness, and endless joy.\n\nHappy Birthday my love 🎂🤍";
+/* Typewriter text */
+
+const text="Happy Birthday to the most special woman in my life.\n\nYour smile lights up my world and your heart makes everything beautiful.\n\nOne day we will celebrate this day together as husband and wife.\n\nHappy Birthday Soumiya 🎂🤍";
 
 let i=0;
 
@@ -205,7 +190,6 @@ setTimeout(typeWriter,40);
 }
 }
 
-/* popup functions */
 function showLove(){
 document.getElementById("popup").classList.add("active");
 document.getElementById("overlay").classList.add("active");
